@@ -372,33 +372,46 @@
         }, 1100);
       }
 
+      const INTRO_LABELS = [
+        'MATERIA PRIMA',
+        'VETAS Y TEXTURAS',
+        'OFICIO EN TALLER',
+        'ACABADO ARTESANAL',
+        'AMOBLAMIENTOS A MEDIDA'
+      ];
+
       function stepIntro(now) {
         if (introFinished) return;
-        if (startTime === null) startTime = now;
+        try {
+          if (startTime === null) startTime = now;
 
-        const elapsed = Math.max(0, now - startTime);
-        const progress = Math.max(0, Math.min(1, elapsed / introDuration));
-        const pct = Math.round(progress * 100);
+          const elapsed = Math.max(0, now - startTime);
+          const progress = Math.max(0, Math.min(1, elapsed / introDuration));
+          const pct = Math.round(progress * 100);
 
-        if (introProgressFill) introProgressFill.style.width = pct + '%';
-        if (introCounter) introCounter.textContent = String(pct).padStart(2, '0') + '%';
+          if (introProgressFill) introProgressFill.style.width = pct + '%';
+          if (introCounter) introCounter.textContent = String(pct).padStart(2, '0') + '%';
 
-        if (introSlides.length > 0) {
-          const slideIdx = Math.max(0, Math.min(introSlides.length - 1, Math.floor(progress * introSlides.length)));
-          if (slideIdx !== lastSlideIdx && introSlides[slideIdx]) {
-            introSlides.forEach(function (s, idx) {
-              s.classList.toggle('is-active', idx === slideIdx);
-            });
-            const label = introSlides[slideIdx].getAttribute('data-reel-label');
-            if (introReelLabel && label) introReelLabel.textContent = label;
-            lastSlideIdx = slideIdx;
+          if (introSlides.length > 0) {
+            const slideIdx = Math.max(0, Math.min(introSlides.length - 1, Math.floor(progress * introSlides.length)));
+            if (slideIdx !== lastSlideIdx) {
+              introSlides.forEach(function (s, idx) {
+                s.classList.toggle('is-active', idx === slideIdx);
+              });
+              if (introReelLabel && INTRO_LABELS[slideIdx]) {
+                introReelLabel.textContent = INTRO_LABELS[slideIdx];
+              }
+              lastSlideIdx = slideIdx;
+            }
           }
-        }
 
-        if (progress < 1) {
-          window.requestAnimationFrame(stepIntro);
-        } else {
-          finishIntro(false);
+          if (progress < 1) {
+            window.requestAnimationFrame(stepIntro);
+          } else {
+            finishIntro(false);
+          }
+        } catch (err) {
+          finishIntro(true);
         }
       }
 
