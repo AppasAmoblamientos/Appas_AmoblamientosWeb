@@ -342,9 +342,17 @@
       document.body.style.overflow = 'hidden';
 
       let introFinished = false;
-      const introDuration = 2100;
-      const startTime = performance.now();
+      const introDuration = 2200;
+      let startTime = null;
       let lastSlideIdx = 0;
+
+      const INTRO_LABELS = [
+        'MATERIA PRIMA',
+        'VETAS Y TEXTURAS',
+        'OFICIO EN TALLER',
+        'ACABADO ARTESANAL',
+        'AMOBLAMIENTOS A MEDIDA'
+      ];
 
       function finishIntro(immediate) {
         if (introFinished) return;
@@ -365,42 +373,54 @@
           introCurtain.classList.add('is-leaving');
           document.body.classList.remove('intro-active');
           document.body.style.overflow = '';
-        }, 220);
+        }, 200);
 
         setTimeout(function () {
           introCurtain.classList.add('is-done');
-        }, 1150);
+        }, 1100);
       }
 
       function stepIntro(now) {
         if (introFinished) return;
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / introDuration);
-        const pct = Math.round(progress * 100);
+        try {
+          if (startTime === null) startTime = now;
 
-        if (introProgressFill) introProgressFill.style.width = pct + '%';
-        if (introCounter) introCounter.textContent = String(pct).padStart(2, '0') + '%';
+          const elapsed = Math.max(0, now - startTime);
+          const progress = Math.max(0, Math.min(1, elapsed / introDuration));
+          const pct = Math.round(progress * 100);
 
-        if (introSlides.length > 0) {
-          const slideIdx = Math.min(introSlides.length - 1, Math.floor(progress * introSlides.length));
-          if (slideIdx !== lastSlideIdx) {
-            introSlides.forEach(function (s, idx) {
-              s.classList.toggle('is-active', idx === slideIdx);
-            });
-            const label = introSlides[slideIdx].getAttribute('data-reel-label');
-            if (introReelLabel && label) introReelLabel.textContent = label;
-            lastSlideIdx = slideIdx;
+          if (introProgressFill) introProgressFill.style.width = pct + '%';
+          if (introCounter) introCounter.textContent = String(pct).padStart(2, '0') + '%';
+
+          if (introSlides.length > 0) {
+            const slideIdx = Math.max(0, Math.min(introSlides.length - 1, Math.floor(progress * introSlides.length)));
+            if (slideIdx !== lastSlideIdx) {
+              introSlides.forEach(function (s, idx) {
+                s.classList.toggle('is-active', idx === slideIdx);
+              });
+              if (introReelLabel && INTRO_LABELS[slideIdx]) {
+                introReelLabel.textContent = INTRO_LABELS[slideIdx];
+              }
+              lastSlideIdx = slideIdx;
+            }
           }
-        }
 
-        if (progress < 1) {
-          window.requestAnimationFrame(stepIntro);
-        } else {
-          finishIntro(false);
+          if (progress < 1) {
+            window.requestAnimationFrame(stepIntro);
+          } else {
+            finishIntro(false);
+          }
+        } catch (err) {
+          finishIntro(true);
         }
       }
 
       window.requestAnimationFrame(stepIntro);
+
+      // Respaldo de seguridad: nunca puede quedar trabada aunque la pestaña esté en segundo plano
+      setTimeout(function () {
+        if (!introFinished) finishIntro(false);
+      }, introDuration + 1000);
 
       if (introSkipBtn) {
         introSkipBtn.addEventListener('click', function () {

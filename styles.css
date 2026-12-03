@@ -165,25 +165,23 @@ ul {
 }
 
 /* ==========================================================================
-   1.5. INTRO CINEMATOGRÁFICA DE APERTURA (ESTILO REEL DE TALLER)
+   1.5. INTRO CINEMATOGRÁFICA DE APERTURA (PANTALLA COMPLETA)
    ========================================================================== */
 .intro-curtain {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100dvh;
   z-index: 9000;
-  background: radial-gradient(circle at 50% 42%, #0f2152 0%, #060e24 68%, #030714 100%);
+  background: #060e24;
   color: var(--color-white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
+  overflow: hidden;
   clip-path: inset(0 0 0 0);
   transition: clip-path 880ms cubic-bezier(0.76, 0, 0.24, 1), opacity 600ms ease, visibility 880ms ease;
 }
 
 .intro-curtain.is-expanding .intro-cinema-viewport {
-  transform: scale(1.12);
-  opacity: 0.92;
+  transform: scale(1.06);
 }
 
 .intro-curtain.is-leaving {
@@ -197,12 +195,12 @@ ul {
 }
 
 .intro-curtain-inner {
+  position: relative;
   width: 100%;
-  max-width: 960px;
   height: 100%;
-  max-height: 760px;
   display: flex;
   flex-direction: column;
+<<<<<<< Updated upstream
   justify-content: space-between;
   gap: 1.5rem;
 }
@@ -224,64 +222,69 @@ ul {
   border-radius: 50%;
   background: var(--color-orange-primary);
   box-shadow: 0 0 12px rgba(234, 88, 12, 0.8);
+=======
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 3.2vw, 2.75rem);
+>>>>>>> Stashed changes
 }
 
 .intro-cinema-viewport {
-  position: relative;
-  flex: 1;
-  min-height: 240px;
-  max-height: 520px;
-  border-radius: var(--radius-lg);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border: 1px solid rgba(147, 197, 253, 0.24);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.58);
   background: #040917;
   transform: scale(1);
-  transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1), opacity 500ms ease;
+  transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 1;
 }
 
 .intro-reel-slide {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.09);
-  transition: opacity 380ms ease, transform 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.08);
+  transition: opacity 420ms ease, transform 1600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .intro-reel-slide.is-active {
   opacity: 1;
-  transform: scale(1.01);
+  transform: scale(1);
 }
 
 .intro-reel-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.06) saturate(0.96);
+  filter: contrast(1.05) brightness(0.84);
 }
 
 .intro-cinema-vignette {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(6, 14, 36, 0.32) 0%, rgba(6, 14, 36, 0.08) 45%, rgba(6, 14, 36, 0.72) 100%);
+    linear-gradient(180deg, rgba(6, 14, 36, 0.42) 0%, rgba(6, 14, 36, 0.14) 42%, rgba(6, 14, 36, 0.78) 100%);
   pointer-events: none;
+  z-index: 2;
 }
 
 .intro-cinema-caption {
   position: absolute;
-  left: clamp(1rem, 2.5vw, 1.75rem);
-  bottom: clamp(1rem, 2.5vw, 1.5rem);
-  font-family: var(--font-mono);
-  font-size: clamp(0.76rem, 1.2vw, 0.92rem);
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  left: clamp(1.25rem, 3.2vw, 2.75rem);
+  bottom: clamp(4.75rem, 9vh, 6.25rem);
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
   color: var(--color-white);
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
-  z-index: 2;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+  z-index: 3;
 }
 
 .intro-bottom-bar {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -293,13 +296,13 @@ ul {
   align-items: center;
   gap: 1rem;
   flex: 1;
-  max-width: 440px;
+  max-width: 480px;
 }
 
 .intro-progress-track {
   flex: 1;
-  height: 2px;
-  background: rgba(147, 197, 253, 0.22);
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
   border-radius: 99px;
   overflow: hidden;
 }
@@ -308,16 +311,17 @@ ul {
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, #60a5fa, var(--color-orange-primary));
-  transition: width 120ms linear;
+  transition: width 100ms linear;
 }
 
 .intro-counter {
   font-family: var(--font-mono);
-  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
   font-weight: 700;
   color: #fdba74;
-  min-width: 3.2rem;
+  min-width: 3.4rem;
   text-align: right;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
 .intro-skip-btn {
@@ -325,17 +329,20 @@ ul {
   font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #94a3b8;
-  padding: 0.45rem 0.85rem;
+  color: #e2e8f0;
+  padding: 0.5rem 1rem;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(147, 197, 253, 0.24);
+  background: rgba(6, 14, 36, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .intro-skip-btn:hover {
   color: var(--color-white);
-  border-color: rgba(253, 186, 116, 0.65);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(253, 186, 116, 0.85);
+  background: rgba(234, 88, 12, 0.28);
 }
 
 /* Revelado Tipográfico Escalonado del Hero tras la Intro */
