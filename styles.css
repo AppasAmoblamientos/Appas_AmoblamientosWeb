@@ -160,8 +160,205 @@ ul {
 }
 
 .section {
-  padding: 6rem 0;
+  padding: 4.5rem 0;
   position: relative;
+}
+
+/* ==========================================================================
+   1.5. INTRO CINEMATOGRÁFICA DE APERTURA (ESTILO REEL DE TALLER)
+   ========================================================================== */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: radial-gradient(circle at 50% 42%, #0f2152 0%, #060e24 68%, #030714 100%);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 880ms cubic-bezier(0.76, 0, 0.24, 1), opacity 600ms ease, visibility 880ms ease;
+}
+
+.intro-curtain.is-expanding .intro-cinema-viewport {
+  transform: scale(1.12);
+  opacity: 0.92;
+}
+
+.intro-curtain.is-leaving {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.intro-curtain.is-done {
+  display: none;
+  visibility: hidden;
+}
+
+.intro-curtain-inner {
+  width: 100%;
+  max-width: 960px;
+  height: 100%;
+  max-height: 760px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.intro-top-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+.intro-meta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-orange-primary);
+  box-shadow: 0 0 12px rgba(234, 88, 12, 0.8);
+}
+
+.intro-cinema-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+  max-height: 520px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.58);
+  background: #040917;
+  transform: scale(1);
+  transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1), opacity 500ms ease;
+}
+
+.intro-reel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.09);
+  transition: opacity 380ms ease, transform 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-reel-slide.is-active {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.intro-reel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(0.96);
+}
+
+.intro-cinema-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 14, 36, 0.32) 0%, rgba(6, 14, 36, 0.08) 45%, rgba(6, 14, 36, 0.72) 100%);
+  pointer-events: none;
+}
+
+.intro-cinema-caption {
+  position: absolute;
+  left: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.5rem);
+  font-family: var(--font-mono);
+  font-size: clamp(0.76rem, 1.2vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-white);
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.intro-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.intro-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  max-width: 440px;
+}
+
+.intro-progress-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(147, 197, 253, 0.22);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.intro-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #60a5fa, var(--color-orange-primary));
+  transition: width 120ms linear;
+}
+
+.intro-counter {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  color: #fdba74;
+  min-width: 3.2rem;
+  text-align: right;
+}
+
+.intro-skip-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.intro-skip-btn:hover {
+  color: var(--color-white);
+  border-color: rgba(253, 186, 116, 0.65);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Revelado Tipográfico Escalonado del Hero tras la Intro */
+.title-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.title-line-inner {
+  display: inline-block;
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 820ms cubic-bezier(0.16, 1, 0.3, 1), opacity 620ms ease;
+}
+
+body.intro-active .title-line-inner {
+  transform: translateY(108%);
+  opacity: 0;
+}
+
+.title-line:nth-child(2) .title-line-inner {
+  transition-delay: 110ms;
 }
 
 /* ==========================================================================
@@ -1310,43 +1507,30 @@ ul {
 }
 
 /* ==========================================================================
-   6. SECCIÓN C: "DEL ORIGEN AL DETALLE" (SCROLL NARRATIVO ESTILO RAILWAY)
+   6. SECCIÓN C: "DEL ORIGEN AL DETALLE" (DECK INTERACTIVO COMPACTO)
    ========================================================================== */
 .process-narrative-section {
   background: linear-gradient(180deg, var(--color-blue-darker) 0%, var(--color-blue-dark) 50%, var(--color-blue-deep) 100%);
   color: var(--color-white);
-  padding: 6rem 0;
+  padding: 4.25rem 0;
   position: relative;
 }
 
 .process-intro-header {
-  margin-bottom: 3.5rem;
+  margin-bottom: 2rem;
 }
 
 .process-intro-split {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
-  gap: 2.5rem;
+  gap: 2rem;
   align-items: end;
 }
 
 .process-intro-desc {
   color: #cbd5e1;
-  font-size: 1.08rem;
-  line-height: 1.7;
-}
-
-/* Layout Sticky + Pasos */
-.process-scroll-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3rem;
-  align-items: start;
-}
-
-.process-sticky-stage {
-  position: sticky;
-  top: 6.25rem;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .blueprint-stage {
@@ -1355,6 +1539,97 @@ ul {
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+.process-deck-body {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: stretch;
+}
+
+.process-detail-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.75rem 2rem;
+  background: rgba(15, 23, 42, 0.58);
+  border-left: 1px solid rgba(96, 165, 250, 0.16);
+  gap: 0.9rem;
+}
+
+.process-detail-panel .step-card-header {
+  margin-bottom: 0;
+}
+
+.process-detail-panel .step-title {
+  margin-bottom: 0.2rem;
+}
+
+.process-detail-panel .step-description {
+  margin-bottom: 0.35rem;
+}
+
+.process-detail-panel .step-checklist {
+  margin-bottom: 0.35rem;
+}
+
+.process-deck-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(96, 165, 250, 0.15);
+}
+
+.deck-nav-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  background: rgba(22, 44, 106, 0.45);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.deck-nav-btn:hover {
+  background: rgba(29, 78, 216, 0.5);
+  border-color: rgba(147, 197, 253, 0.6);
+  color: var(--color-white);
+}
+
+.deck-nav-next {
+  background: rgba(234, 88, 12, 0.2);
+  border-color: rgba(234, 88, 12, 0.55);
+  color: #fdba74;
+}
+
+.deck-nav-next:hover {
+  background: var(--color-orange-primary);
+  border-color: var(--color-orange-primary);
+  color: var(--color-white);
+}
+
+.deck-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.deck-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(147, 197, 253, 0.28);
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.deck-dot.active {
+  width: 22px;
+  border-radius: 99px;
+  background: var(--color-orange-primary);
 }
 
 .blueprint-hud-top {
@@ -2888,6 +3163,29 @@ ul {
   transform: translateY(22px);
 }
 
+/* Botón Ver Más en Portfolio */
+.portfolio-item.is-collapsed {
+  display: none;
+}
+
+.portfolio-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.portfolio-more-wrap.is-hidden {
+  display: none;
+}
+
+.btn-portfolio-more svg {
+  transition: transform var(--transition-fast);
+}
+
+.btn-portfolio-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
 /* ==========================================================================
    13. RESPONSIVE DESIGN (NOTEBOOK, TABLET, SMARTPHONE)
    ========================================================================== */
@@ -2927,16 +3225,21 @@ ul {
 
   .hero-grid,
   .about-grid,
-  .process-scroll-layout,
+  .process-deck-body,
   .quote-layout,
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 2.75rem;
+    gap: 2.25rem;
   }
 
-  .process-sticky-stage {
-    position: relative;
-    top: 0;
+  .process-deck-body {
+    gap: 0;
+  }
+
+  .process-detail-panel {
+    border-left: none;
+    border-top: 1px solid rgba(96, 165, 250, 0.16);
+    padding: 1.4rem 1.35rem;
   }
 
   .services-grid {
@@ -2973,7 +3276,11 @@ ul {
 
 @media (max-width: 768px) {
   .section {
-    padding: 4rem 0;
+    padding: 3rem 0;
+  }
+
+  .process-narrative-section {
+    padding: 3rem 0;
   }
 
   .container {
@@ -2982,13 +3289,11 @@ ul {
 
   .hero-section {
     min-height: auto;
-    padding: 2.25rem 0 2.5rem;
+    padding: 1.75rem 0 2rem;
   }
 
   .hero-bottom-hud {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+    display: none;
   }
 
   .showcase-thumbs {
@@ -3020,8 +3325,16 @@ ul {
   }
 
   .blueprint-canvas-wrap {
-    min-height: 320px;
-    padding-bottom: 5.5rem;
+    min-height: 230px;
+    padding: 0.75rem;
+  }
+
+  .evolving-wood-svg {
+    max-height: 220px;
+  }
+
+  .intro-cinema-viewport {
+    max-height: 360px;
   }
 
   .portfolio-editorial-grid,

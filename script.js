@@ -237,24 +237,48 @@
   /* Datos para cada etapa de "DEL ORIGEN AL DETALLE" */
   const PROCESS_STAGES_DATA = {
     1: {
+      num: '01',
+      pill: 'ORIGEN Y NOBLEZA',
+      stageTitle: 'MATERIA PRIMA',
+      description: 'Seleccionamos madera maciza, pino compensado, MDF enchapado y melaminas texturadas según el uso y la durabilidad de cada ambiente.',
+      bullets: [
+        'Evaluación de resistencia a la humedad y al uso diario.',
+        'Asesoramiento honesto para equilibrar estética y presupuesto.'
+      ],
       hudCode: 'ETAPA 01 / 05 · MATERIA PRIMA',
       progress: '20%',
       photoSrc: 'img/fondoDescrip.jpg',
       photoAlt: 'Textura y vetas de madera natural seleccionada',
       title: 'Vetas nobles y placas de primera línea',
-      caption: 'Madera maciza, pino compensado, MDF enchapado y melaminas texturadas.',
+      caption: 'Madera maciza, pino compensado y melaminas texturadas.',
       spec: 'Selección de vetas, placas de melamina, MDF y madera maciza'
     },
     2: {
+      num: '02',
+      pill: 'PRECISIÓN A MEDIDA',
+      stageTitle: 'DISEÑO',
+      description: 'Escuchamos tus ideas, relevamos medidas reales y armamos un planteo técnico que aprovecha cada centímetro, incluso sobre mampostería.',
+      bullets: [
+        'Distribución inteligente de cajoneras, estantes y puertas corredizas.',
+        'Definición previa de tiradores, perfiles de aluminio y herrajes.'
+      ],
       hudCode: 'ETAPA 02 / 05 · DISEÑO Y PLANO TÉCNICO',
       progress: '40%',
       photoSrc: 'img/imagen5.jpg',
       photoAlt: 'Mueble combinado de dormitorio diseñado a medida en taller APPAS',
       title: 'Diseño adaptado a tu espacio',
-      caption: 'Planificación milimétrica de cajoneras, puertas, herrajes y guardado.',
+      caption: 'Módulo integral tocador + placard Lino Terra.',
       spec: 'Relevamiento de medidas, distribución interior y planteo en L o lineal'
     },
     3: {
+      num: '03',
+      pill: 'OFICIO EN TALLER',
+      stageTitle: 'FABRICACIÓN',
+      description: 'En nuestro taller de Bv. Lehmann 2606 (Rafaela) ejecutamos corte, escuadrado, pegado de cantos, cepillado y lustrado artesanal.',
+      bullets: [
+        'Cortes a escuadra y terminación prolija en cada canto y unión.',
+        'Lustre artesanal de alto brillo para tapas de islas y mesas.'
+      ],
       hudCode: 'ETAPA 03 / 05 · FABRICACIÓN EN TALLER',
       progress: '60%',
       photoSrc: 'img/imagen4.jpg',
@@ -264,24 +288,134 @@
       spec: 'Escuadrado de placas, pegado de cantos, perforado y lustre artesanal'
     },
     4: {
+      num: '04',
+      pill: 'ESTRUCTURA Y HERRAJES',
+      stageTitle: 'ENSAMBLAJE',
+      description: 'Pre-armamos y verificamos en taller la solidez estructural y el deslizamiento suave de correderas telescópicas y sistemas corredizos.',
+      bullets: [
+        'Estructuras firmes pensadas para décadas de uso continuo.',
+        'Control completo en taller antes de coordinar la entrega.'
+      ],
       hudCode: 'ETAPA 04 / 05 · ENSAMBLAJE Y HERRAJES',
       progress: '80%',
       photoSrc: 'img/imagen1.jpg',
       photoAlt: 'Estructura de mesada en pino compensado ensamblada en taller APPAS',
       title: 'Unión firme y correderas telescópicas',
-      caption: 'Cada módulo se prueba íntegramente en taller antes de salir a obra.',
+      caption: 'Estructura en pino compensado probada íntegramente en taller.',
       spec: 'Ensamble escuadrado, guías telescópicas, bisagras y perfilería de aluminio'
     },
     5: {
+      num: '05',
+      pill: 'ENTREGA E INSTALACIÓN',
+      stageTitle: 'RESULTADO',
+      description: 'Instalamos y nivelamos tu amoblamiento en obra para que disfrutes un mueble cómodo, sólido y duradero todos los días.',
+      bullets: [
+        'Instalación prolija y ajuste final de puertas y cajones en obra.',
+        'Respaldo directo de una empresa familiar rafaelina con +60 años.'
+      ],
       hudCode: 'ETAPA 05 / 05 · RESULTADO FINAL',
       progress: '100%',
       photoSrc: 'img/imagen3.jpg',
       photoAlt: 'Isla de cocina terminada con tapa lustrada instalada por APPAS',
       title: 'El mueble terminado en tu hogar',
-      caption: 'Calidad duradera respaldada por más de 60 años de trayectoria.',
+      caption: 'Isla de cocina a medida con tapa de madera lustrada.',
       spec: 'Entrega, nivelación sobre mampostería e instalación final'
     }
   };
+
+  /* ==========================================================================
+     1.5. INTRO CINEMATOGRÁFICA DE APERTURA (REEL DE CARPINTERÍA)
+     ========================================================================== */
+  const introCurtain = document.getElementById('introCurtain');
+  const introProgressFill = document.getElementById('introProgressFill');
+  const introCounter = document.getElementById('introCounter');
+  const introReelLabel = document.getElementById('introReelLabel');
+  const introSkipBtn = document.getElementById('introSkipBtn');
+  const introSlides = document.querySelectorAll('.intro-reel-slide');
+  const prefersReducedMotionEarly = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (introCurtain) {
+    if (prefersReducedMotionEarly) {
+      introCurtain.classList.add('is-done');
+    } else {
+      document.body.classList.add('intro-active');
+      document.body.style.overflow = 'hidden';
+
+      let introFinished = false;
+      const introDuration = 2100;
+      const startTime = performance.now();
+      let lastSlideIdx = 0;
+
+      function finishIntro(immediate) {
+        if (introFinished) return;
+        introFinished = true;
+
+        if (introProgressFill) introProgressFill.style.width = '100%';
+        if (introCounter) introCounter.textContent = '100%';
+
+        if (immediate) {
+          introCurtain.classList.add('is-done');
+          document.body.classList.remove('intro-active');
+          document.body.style.overflow = '';
+          return;
+        }
+
+        introCurtain.classList.add('is-expanding');
+        setTimeout(function () {
+          introCurtain.classList.add('is-leaving');
+          document.body.classList.remove('intro-active');
+          document.body.style.overflow = '';
+        }, 220);
+
+        setTimeout(function () {
+          introCurtain.classList.add('is-done');
+        }, 1150);
+      }
+
+      function stepIntro(now) {
+        if (introFinished) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / introDuration);
+        const pct = Math.round(progress * 100);
+
+        if (introProgressFill) introProgressFill.style.width = pct + '%';
+        if (introCounter) introCounter.textContent = String(pct).padStart(2, '0') + '%';
+
+        if (introSlides.length > 0) {
+          const slideIdx = Math.min(introSlides.length - 1, Math.floor(progress * introSlides.length));
+          if (slideIdx !== lastSlideIdx) {
+            introSlides.forEach(function (s, idx) {
+              s.classList.toggle('is-active', idx === slideIdx);
+            });
+            const label = introSlides[slideIdx].getAttribute('data-reel-label');
+            if (introReelLabel && label) introReelLabel.textContent = label;
+            lastSlideIdx = slideIdx;
+          }
+        }
+
+        if (progress < 1) {
+          window.requestAnimationFrame(stepIntro);
+        } else {
+          finishIntro(false);
+        }
+      }
+
+      window.requestAnimationFrame(stepIntro);
+
+      if (introSkipBtn) {
+        introSkipBtn.addEventListener('click', function () {
+          finishIntro(true);
+        });
+      }
+
+      document.addEventListener('keydown', function onIntroEsc(e) {
+        if (e.key === 'Escape' && !introFinished) {
+          finishIntro(true);
+          document.removeEventListener('keydown', onIntroEsc);
+        }
+      });
+    }
+  }
 
   /* ==========================================================================
      2. MENÚ MÓVIL Y NAVEGACIÓN STICKY
@@ -526,25 +660,33 @@
   }
 
   /* ==========================================================================
-     4. SCROLL NARRATIVO: "DEL ORIGEN AL DETALLE"
+     4. DECK INTERACTIVO COMPACTO: "DEL ORIGEN AL DETALLE"
      ========================================================================== */
   const blueprintStage = document.getElementById('blueprintStage');
   const stageHudCode = document.getElementById('stageHudCode');
   const stageProgressPercent = document.getElementById('stageProgressPercent');
   const blueprintProgressFill = document.getElementById('blueprintProgressFill');
   const stageRealPhotoImg = document.getElementById('stageRealPhotoImg');
-  const stageRealBadge = document.getElementById('stageRealBadge');
   const stageRealTitle = document.getElementById('stageRealTitle');
   const stageRealCaption = document.getElementById('stageRealCaption');
   const stageSpecText = document.getElementById('stageSpecText');
+  const stageDetailNum = document.getElementById('stageDetailNum');
+  const stageDetailPill = document.getElementById('stageDetailPill');
+  const stageDetailTitle = document.getElementById('stageDetailTitle');
+  const stageDetailDesc = document.getElementById('stageDetailDesc');
+  const stageDetailBullets = document.getElementById('stageDetailBullets');
   const stageTabs = document.querySelectorAll('.stage-tab');
-  const processStepCards = document.querySelectorAll('.process-step-card');
+  const deckDots = document.querySelectorAll('.deck-dot');
+  const processPrevBtn = document.getElementById('processPrevBtn');
+  const processNextBtn = document.getElementById('processNextBtn');
 
   let activeProcessStage = 1;
 
   function setProcessStage(stageNumber) {
-    const num = Number(stageNumber);
-    if (!PROCESS_STAGES_DATA[num] || num === activeProcessStage) return;
+    let num = Number(stageNumber);
+    if (num < 1) num = 5;
+    if (num > 5) num = 1;
+    if (!PROCESS_STAGES_DATA[num]) return;
     activeProcessStage = num;
 
     const data = PROCESS_STAGES_DATA[num];
@@ -558,10 +700,18 @@
       stageRealPhotoImg.src = data.photoSrc;
       stageRealPhotoImg.alt = data.photoAlt;
     }
-    if (stageRealBadge) stageRealBadge.textContent = data.badge;
     if (stageRealTitle) stageRealTitle.textContent = data.title;
     if (stageRealCaption) stageRealCaption.textContent = data.caption;
     if (stageSpecText) stageSpecText.textContent = data.spec;
+    if (stageDetailNum) stageDetailNum.textContent = data.num;
+    if (stageDetailPill) stageDetailPill.textContent = data.pill;
+    if (stageDetailTitle) stageDetailTitle.textContent = data.stageTitle;
+    if (stageDetailDesc) stageDetailDesc.textContent = data.description;
+    if (stageDetailBullets && Array.isArray(data.bullets)) {
+      stageDetailBullets.innerHTML = data.bullets.map(function (b) {
+        return '<li>' + b + '</li>';
+      }).join('');
+    }
 
     stageTabs.forEach(function (tab) {
       const isCurrent = Number(tab.getAttribute('data-stage-btn')) === num;
@@ -569,68 +719,46 @@
       tab.setAttribute('aria-selected', String(isCurrent));
     });
 
-    processStepCards.forEach(function (card) {
-      const isCurrent = Number(card.getAttribute('data-stage')) === num;
-      card.classList.toggle('is-active', isCurrent);
+    deckDots.forEach(function (dot) {
+      dot.classList.toggle('active', Number(dot.getAttribute('data-dot')) === num);
     });
   }
 
-  // Observer para activar cada etapa al hacer scroll
-  if ('IntersectionObserver' in window && processStepCards.length > 0) {
-    const stepObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            const stageNum = entry.target.getAttribute('data-stage');
-            if (stageNum) setProcessStage(stageNum);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: '-30% 0px -40% 0px',
-        threshold: 0.15
-      }
-    );
-
-    processStepCards.forEach(function (card) {
-      stepObserver.observe(card);
-    });
-  }
-
-  // Permitir clic o teclado sobre las tarjetas y pestañas de etapa
   stageTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      const targetStage = tab.getAttribute('data-stage-btn');
-      setProcessStage(targetStage);
-      const targetCard = document.querySelector('.process-step-card[data-stage="' + targetStage + '"]');
-      if (targetCard && window.innerWidth > 1120) {
-        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      setProcessStage(tab.getAttribute('data-stage-btn'));
     });
   });
 
-  processStepCards.forEach(function (card) {
-    card.addEventListener('click', function () {
-      setProcessStage(card.getAttribute('data-stage'));
+  if (processPrevBtn) {
+    processPrevBtn.addEventListener('click', function () {
+      setProcessStage(activeProcessStage - 1);
     });
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        setProcessStage(card.getAttribute('data-stage'));
-      }
+  }
+
+  if (processNextBtn) {
+    processNextBtn.addEventListener('click', function () {
+      setProcessStage(activeProcessStage + 1);
     });
-  });
+  }
 
   /* ==========================================================================
-     5. FILTROS DINÁMICOS DEL PORTFOLIO EDITORIAL
+     5. FILTROS DINÁMICOS Y PAGINACIÓN COMPACTA DEL PORTFOLIO
      ========================================================================== */
   const filterButtons = document.querySelectorAll('.filter-btn');
   const portfolioGrid = document.getElementById('product-container');
   const portfolioItems = document.querySelectorAll('.portfolio-item');
+  const portfolioMoreWrap = document.getElementById('portfolioMoreWrap');
+  const portfolioMoreBtn = document.getElementById('portfolioMoreBtn');
+  const portfolioMoreLabel = document.getElementById('portfolioMoreLabel');
+
+  const INITIAL_VISIBLE_COUNT = 6;
+  let currentPortfolioFilter = 'todos';
+  let isPortfolioExpanded = false;
 
   function applyPortfolioFilter(filterValue) {
     if (!portfolioGrid) return;
+    currentPortfolioFilter = filterValue;
 
     filterButtons.forEach(function (btn) {
       const isMatch = btn.getAttribute('data-filter') === filterValue;
@@ -640,10 +768,40 @@
 
     portfolioGrid.classList.toggle('is-filtered', filterValue !== 'todos');
 
+    let matchedCount = 0;
     portfolioItems.forEach(function (item) {
       const categories = (item.getAttribute('data-category') || '').split(' ');
       const shouldShow = filterValue === 'todos' || categories.indexOf(filterValue) !== -1;
       item.classList.toggle('is-hidden', !shouldShow);
+
+      if (shouldShow) {
+        matchedCount++;
+        const shouldCollapse = filterValue === 'todos' && !isPortfolioExpanded && matchedCount > INITIAL_VISIBLE_COUNT;
+        item.classList.toggle('is-collapsed', shouldCollapse);
+      } else {
+        item.classList.remove('is-collapsed');
+      }
+    });
+
+    if (portfolioMoreWrap && portfolioMoreBtn && portfolioMoreLabel) {
+      const hasOverflow = filterValue === 'todos' && matchedCount > INITIAL_VISIBLE_COUNT;
+      portfolioMoreWrap.classList.toggle('is-hidden', !hasOverflow);
+      portfolioMoreBtn.setAttribute('aria-expanded', String(isPortfolioExpanded));
+      if (isPortfolioExpanded) {
+        portfolioMoreLabel.textContent = 'Mostrar menos trabajos';
+      } else {
+        portfolioMoreLabel.textContent = 'Ver todos los trabajos (+' + (matchedCount - INITIAL_VISIBLE_COUNT) + ')';
+      }
+    }
+  }
+
+  if (portfolioMoreBtn) {
+    portfolioMoreBtn.addEventListener('click', function () {
+      isPortfolioExpanded = !isPortfolioExpanded;
+      applyPortfolioFilter(currentPortfolioFilter);
+      if (!isPortfolioExpanded && portfolioGrid) {
+        portfolioGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   }
 
@@ -653,6 +811,9 @@
       applyPortfolioFilter(filterValue);
     });
   });
+
+  // Inicializar Portfolio compacto (muestra 6 obras destacadas + botón Ver todos)
+  applyPortfolioFilter('todos');
 
   // Enlaces del footer que filtran directamente una especialidad
   const filterJumpLinks = document.querySelectorAll('[data-filter-jump]');
