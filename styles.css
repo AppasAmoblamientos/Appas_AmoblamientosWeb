@@ -200,36 +200,8 @@ ul {
   height: 100%;
   display: flex;
   flex-direction: column;
-<<<<<<< Updated upstream
-  justify-content: space-between;
-  gap: 1.5rem;
-=======
   justify-content: flex-end;
   padding: clamp(1.25rem, 3.2vw, 2.75rem);
->>>>>>> Stashed changes
-}
-
-.intro-top-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  color: #cbd5e1;
-  text-transform: uppercase;
-}
-
-.intro-meta-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-orange-primary);
-  box-shadow: 0 0 12px rgba(234, 88, 12, 0.8);
-=======
-  justify-content: flex-end;
-  padding: clamp(1.25rem, 3.2vw, 2.75rem);
->>>>>>> Stashed changes
 }
 
 .intro-cinema-viewport {
