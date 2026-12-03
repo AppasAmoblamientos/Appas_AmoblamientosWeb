@@ -203,8 +203,13 @@ ul {
   max-height: 760px;
   display: flex;
   flex-direction: column;
+<<<<<<< Updated upstream
   justify-content: space-between;
   gap: 1.5rem;
+=======
+  justify-content: flex-end;
+  padding: clamp(1.25rem, 3.2vw, 2.75rem);
+>>>>>>> Stashed changes
 }
 
 .intro-top-meta {
